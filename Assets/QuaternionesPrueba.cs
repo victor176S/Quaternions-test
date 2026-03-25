@@ -1,7 +1,6 @@
 using System;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class QuaternionesPrueba : MonoBehaviour
 {
@@ -12,7 +11,7 @@ public class QuaternionesPrueba : MonoBehaviour
 
     public bool HumanizedAnglesActive;
 
-    public Vector3 HumanizedAngles;
+    public Vector3 HumanizedAngles, normalAngles;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,6 +45,11 @@ public class QuaternionesPrueba : MonoBehaviour
         if (HumanizedAnglesActive)
         {
             this.gameObject.transform.rotation = quaternion.Euler(HumanizedAngles / 57.295645530939648586707410236822f);
+        }
+
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            HumanizedAngles.y += 45; 
         }
     }
 }
